@@ -1,4 +1,4 @@
-# Resume Builder
+# Resume Shape Shifter
 
 A JD-to-resume tailoring engine: score your resume against a job description, see the gaps, rewrite bullets truthfully, and export a side-by-side PDF proof.
 
