@@ -53,13 +53,13 @@ Then click **Get started** → **Load demo (portfolio)** → **Analyze** → **G
 | `npm run build` | Production build |
 | `npm run start` | Run the production server |
 | `npm run lint` | ESLint |
-| `npm test` | Vitest schema/unit tests (37 tests) |
+| `npm test` | Vitest schema/unit tests (39 tests) |
 | `npm run pdf:install` | Install Chromium for PDF export (Playwright) |
 
 ### Tests
 
 ```bash
-npm test        # 37 tests across 9 suites
+npm test        # 39 tests across 10 suites
 npm run lint
 npx tsc --noEmit
 ```
@@ -117,7 +117,7 @@ resume-shape-shifter/
 ├── prompts/                     # resume parser, JD extraction, match scoring, gap analysis, bullet rewriter, final assembly
 ├── services/                    # resume-parser, jd-parser, match-engine, gap-engine, tailoring-engine, pdf-generator
 ├── templates/                   # tailored-resume.html, comparison-pdf.html
-├── tests/                       # 9 Vitest suites + JSON/text fixtures
+├── tests/                       # 10 Vitest suites + JSON/text fixtures
 ├── docs/                        # architecture, plan, demo script, deployment, edge cases, screenshots
 ├── vercel.json, next.config.ts, vitest.config.ts, eslint.config.mjs
 └── .env.example
