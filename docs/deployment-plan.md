@@ -124,7 +124,7 @@ Configure for **Production** (and **Preview** if you want PR previews to call Gr
 |----------|----------|---------|-------------|
 | `GROQ_API_KEY` | **Yes** | — | Groq API key; server-only |
 | `GROQ_BASE_URL` | No | `https://api.groq.com/openai/v1` | OpenAI-compatible base URL |
-| `LLM_MODEL` | No | `llama-3.3-70b-versatile` | Model for parse/score/gap/tailor |
+| `LLM_MODEL` | No | `openai/gpt-oss-120b` | Model for parse/score/gap/tailor |
 | `MAX_UPLOAD_MB` | No | `5` | Max resume upload size (MB) |
 | `API_RATE_LIMIT_PER_MIN` | No | `10` | Per-IP requests/min on rate-limited routes |
 | `PDF_RENDERER` | No | `playwright` | Only `playwright` is implemented |
@@ -405,7 +405,7 @@ Use this sequence for a controlled first production launch.
 # Production / Preview (Vercel dashboard)
 GROQ_API_KEY=<from Groq console>
 GROQ_BASE_URL=https://api.groq.com/openai/v1
-LLM_MODEL=llama-3.3-70b-versatile
+LLM_MODEL=openai/gpt-oss-120b
 MAX_UPLOAD_MB=5
 API_RATE_LIMIT_PER_MIN=10
 PDF_RENDERER=playwright

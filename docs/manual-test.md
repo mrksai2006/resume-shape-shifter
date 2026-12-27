@@ -5,7 +5,7 @@
 1. Node 20+: `nvm use`
 2. Copy env: `cp .env.example .env`
 3. Set `GROQ_API_KEY` from [console.groq.com](https://console.groq.com)
-4. Optional: `LLM_MODEL=llama-3.3-70b-versatile` (default)
+4. Optional: `LLM_MODEL=openai/gpt-oss-120b` (default)
 
 ## Run
 

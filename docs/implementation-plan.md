@@ -159,7 +159,7 @@ Return static JSON from fixtures so Phase 2 only swaps implementation:
 
 | # | Task | File(s) |
 |---|------|---------|
-| 2.1.1 | `lib/llm/client.ts` — `OpenAI` client with `baseURL: https://api.groq.com/openai/v1`, `GROQ_API_KEY`, `LLM_MODEL` (default `llama-3.3-70b-versatile`) | `lib/llm/client.ts` |
+| 2.1.1 | `lib/llm/client.ts` — `OpenAI` client with `baseURL: https://api.groq.com/openai/v1`, `GROQ_API_KEY`, `LLM_MODEL` (default `openai/gpt-oss-120b`) | `lib/llm/client.ts` |
 | 2.1.2 | `lib/llm/run-prompt.ts` — chat completion + `response_format: json_object` when supported + fence strip + Zod parse + one retry | `lib/llm/run-prompt.ts` |
 | 2.1.3 | Shared system preamble: truthfulness rules (architecture §6) | `prompts/system.ts` |
 | 2.1.4 | Map Groq errors: `401` → `LLM_AUTH_FAILED`, `429` → backoff + `LLM_RATE_LIMIT`, timeout → `LLM_TIMEOUT` | `lib/llm/run-prompt.ts` |
@@ -524,7 +524,7 @@ Phases 4–5 can run in parallel: guardrails on API while UI polish proceeds.
 | Phase | Top risk | Mitigation |
 |-------|----------|------------|
 | 1 | UI rework when real data arrives | Use production `TailoringRun` shape in mocks |
-| 2 | LLM cost/latency | Batch bullets; `llama-3.1-8b-instant` for dev, `llama-3.3-70b-versatile` for demo; cache JD per run |
+| 2 | LLM cost/latency | Batch bullets; `openai/gpt-oss-20b` for dev, `openai/gpt-oss-120b` for demo; cache JD per run |
 | 2 | JSON failures | Zod retry; `json_object` response format; lower temperature |
 | 2 | Groq RPM/TPM limits | Batch bullet rewrites; exponential backoff on 429; show retry in UI |
 | 3 | Serverless PDF | Playwright on Node runtime or local export fallback |

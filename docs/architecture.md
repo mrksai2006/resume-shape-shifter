@@ -53,7 +53,7 @@ C4Context
 
     System(shapeshifter, "Resume Shapeshifter", "Parses, scores, tailors, gaps, exports PDF")
 
-    System_Ext(llm, "Groq", "OpenAI-compatible LLM API (Llama, Mixtral, etc.)")
+    System_Ext(llm, "Groq", "OpenAI-compatible LLM API (GPT-OSS, Qwen, Llama, etc.)")
     System_Ext(storage, "Storage", "Session / SQLite / Supabase (optional)")
 
     Rel(user, shapeshifter, "Uses")
@@ -389,7 +389,7 @@ sequenceDiagram
 
 ### Reliability patterns
 
-- **JSON mode / `response_format`** — Use `json_object` on Groq models that support it (e.g. `llama-3.3-70b-versatile`); otherwise strict “JSON only” instructions plus fence-stripping in `run-prompt.ts`.
+- **JSON mode / `response_format`** — Use `json_object` on Groq models that support it (e.g. `openai/gpt-oss-120b`); otherwise strict “JSON only” instructions plus fence-stripping in `run-prompt.ts`.
 - **Zod validation** on every response; on failure: single structured retry with validation errors.
 - **Temperature** — Lower (0–0.3) for parsing/scoring; moderate for rewriting if creativity needed.
 - **Token budgeting** — Truncate JD to requirements sections; send only relevant experience blocks per rewrite batch.
@@ -415,7 +415,7 @@ export function createLlmClient() {
 }
 
 export function getLlmModel() {
-  return process.env.LLM_MODEL ?? "llama-3.3-70b-versatile";
+  return process.env.LLM_MODEL ?? "openai/gpt-oss-120b";
 }
 ```
 
@@ -426,9 +426,9 @@ export function getLlmModel() {
 
 | Task | Suggested model | Notes |
 |------|-----------------|-------|
-| JD extraction, resume cleanup, scoring, gaps | `llama-3.3-70b-versatile` | Strong reasoning; supports `response_format: { type: "json_object" }` |
-| Bullet rewriting (batched) | `llama-3.3-70b-versatile` or `llama-3.1-8b-instant` | Use 70B for quality; 8B instant for faster/cheaper iteration |
-| High-volume dev/testing | `llama-3.1-8b-instant` | Lower latency; verify JSON reliability with Zod + retry |
+| JD extraction, resume cleanup, scoring, gaps | `openai/gpt-oss-120b` | Strong reasoning; supports `response_format: { type: "json_object" }` |
+| Bullet rewriting (batched) | `openai/gpt-oss-120b` or `openai/gpt-oss-20b` | Use 120B for quality; 20B for faster/cheaper iteration |
+| High-volume dev/testing | `openai/gpt-oss-20b` | Lower latency; verify JSON reliability with Zod + retry |
 
 Set the active model via `LLM_MODEL` in `.env`. Confirm current model IDs in the [Groq model list](https://console.groq.com/docs/models).
 
@@ -648,7 +648,7 @@ Uploaded PDFs/DOCX: store temporarily on disk or S3-compatible bucket; delete af
 ```env
 GROQ_API_KEY=
 GROQ_BASE_URL=https://api.groq.com/openai/v1
-LLM_MODEL=llama-3.3-70b-versatile
+LLM_MODEL=openai/gpt-oss-120b
 MAX_UPLOAD_MB=5
 PDF_RENDERER=playwright
 DATABASE_URL=          # optional
@@ -762,7 +762,7 @@ resume-shapeshifter/
 | Scores feel falsely precise | User over-relies on number | Sub-scores + explanation; show confidence bands in UI |
 | Multi-column resumes | Garbled text | MVP disclaimer; text paste fallback |
 | Serverless PDF limits | Export fails | Dedicated PDF worker or external service |
-| Cost / latency | Poor UX | Batch bullets; cache JD per run; use `llama-3.1-8b-instant` for dev |
+| Cost / latency | Poor UX | Batch bullets; cache JD per run; use `openai/gpt-oss-20b` for dev |
 | Groq rate limits (RPM/TPM) | Analyze/tailor fails mid-run | Batch requests; exponential backoff on 429; surface clear UI retry |
 
 ---

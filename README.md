@@ -24,7 +24,7 @@ A JD-to-resume tailoring engine: score your resume against a job description, se
 | --- | --- |
 | Framework | Next.js 15 (App Router), React 19, TypeScript |
 | Styling | Tailwind CSS v4, shadcn/ui, Base UI |
-| LLM | Groq via the OpenAI-compatible SDK (`llama-3.3-70b-versatile`) |
+| LLM | Groq via the OpenAI-compatible SDK (`openai/gpt-oss-120b`) |
 | Validation | Zod schemas at every LLM/API boundary |
 | Document parsing | `pdf-parse`, `mammoth` (DOCX) |
 | PDF export | Playwright (Chromium) + HTML templates |
@@ -142,7 +142,7 @@ See [`.env.example`](.env.example). Main ones:
 | --- | --- | --- | --- |
 | `GROQ_API_KEY` | For live LLM | — | Server-side Groq key (never exposed to the client) |
 | `GROQ_BASE_URL` | No | `https://api.groq.com/openai/v1` | OpenAI-compatible endpoint |
-| `LLM_MODEL` | No | `llama-3.3-70b-versatile` | Groq model for extraction, scoring, and tailoring |
+| `LLM_MODEL` | No | `openai/gpt-oss-120b` | Groq model for extraction, scoring, and tailoring |
 | `MAX_UPLOAD_MB` | No | `5` | Max resume upload size |
 | `API_RATE_LIMIT_PER_MIN` | No | `10` | Per-IP limit for tailor/export APIs |
 | `PDF_RENDERER` | No | `playwright` | PDF generation backend |
